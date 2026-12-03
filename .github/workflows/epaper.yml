@@ -1,0 +1,47 @@
+name: रोज़ का ई-पेपर
+
+on:
+  schedule:
+    - cron: "30 1 * * *"   # रोज़ सुबह 7:00 बजे (भारतीय समय)
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "तारीख़ (YYYY-MM-DD), ख़ाली छोड़ें तो आज"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: epaper
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ई-पेपर डाउनलोड करें
+        id: fetch
+        continue-on-error: true
+        env:
+          EPAPER_DATE: ${{ github.event.inputs.date }}
+          AMAR_UJALA_PDF_URL: ${{ secrets.AMAR_UJALA_PDF_URL }}
+          AMAR_UJALA_HEADER: ${{ secrets.AMAR_UJALA_HEADER }}
+          HINDUSTAN_PDF_URL: ${{ secrets.HINDUSTAN_PDF_URL }}
+          HINDUSTAN_HEADER: ${{ secrets.HINDUSTAN_HEADER }}
+        run: python scripts/fetch_epaper.py
+      - name: साइट पर डालें
+        run: |
+          git config user.name "epaper-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add epaper
+          if git diff --cached --quiet; then echo "कोई नया ई-पेपर नहीं"; exit 0; fi
+          git commit -m "ई-पेपर $(TZ=Asia/Kolkata date +%F)"
+          git push
+      - name: किसी अख़बार का डाउनलोड विफल हुआ
+        if: steps.fetch.outcome == 'failure'
+        run: echo "एक या ज़्यादा अख़बार का PDF नहीं आया, ऊपर का लॉग देखें" && exit 1
