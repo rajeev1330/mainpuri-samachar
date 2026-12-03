@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>मैनपुरी समाचार</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: एक भरोसेमंद ज़िला अख़बार, साफ़ और तेज़
+   IDEA: छपे अख़बार का पहला पन्ना, मास्टहेड और कॉलम रेखाएँ
+   PICTURE: पहले पन्ने पर मुख्य ख़बर के साथ मैनपुरी का चित्रित दृश्य; ई-पेपर पन्नों की पलटने वाली पट्टी
+   COLOUR and TYPE: सफ़ेद काग़ज़, गहरी स्याही, अख़बारी लाल; Tiro Devanagari शीर्षक, Mukta पाठ
+   LAYOUT: मास्टहेड, खंड पट्टी, तीन कॉलम का पहला पन्ना, फिर ई-पेपर और अख़बार निर्देशिका */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--paper:light-dark(#f4f4f2,#1b1c1f);--ink:light-dark(#141414,#ecebe8);--mute:light-dark(#5b5b5b,#a3a3a3);--line:light-dark(#d9d9d6,#2d2e32);--red:#c8102e;--red2:light-dark(#c8102e,#ff4d63)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,"Noto Sans Devanagari",sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Tiro Devanagari Hindi",serif;font-weight:400;line-height:1.2;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:var(--mute);padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.mast{text-align:center;padding-top:18px;padding-bottom:12px;border-bottom:4px double var(--ink)}
+.mast h1{font-size:clamp(40px,8vw,84px);line-height:1.05;letter-spacing:.5px}
+.mast h1 span{color:var(--red2)}
+.mast p{margin:4px 0 0;color:var(--mute);font-size:15px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav button,nav a{flex:none;font:600 16px Mukta,sans-serif;background:none;border:0;color:var(--ink);padding:12px 14px;min-height:44px;cursor:pointer;text-decoration:none;border-bottom:3px solid transparent}
+nav .on{border-bottom-color:var(--red);color:var(--red2)}
+nav .ep{background:var(--red);color:#fff;border-radius:4px;margin:6px 0 6px auto;padding:6px 14px;min-height:36px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.ticker{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;overflow:hidden}
+.ticker b{flex:none;background:var(--ink);color:var(--bg);padding:2px 10px;border-radius:3px;font-weight:600}
+.ticker div{white-space:nowrap;animation:run 40s linear infinite}
+@keyframes run{from{transform:translateX(40%)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none;white-space:normal}}
+.view{display:none}.view.on{display:block}
+.front{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:0;padding:22px 0}
+.lead{padding-right:24px;border-right:1px solid var(--line)}
+.scene{aspect-ratio:16/8;width:100%;display:block;border-radius:4px;background:#f6c66b}
+.lead h2{font-size:clamp(30px,4vw,46px);margin:16px 0 8px}
+.lead p{margin:0 0 10px}
+.meta{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--red2);margin-bottom:4px}
+.side{padding-left:24px}
+.side article{padding:12px 0;border-bottom:1px solid var(--line)}
+.side article:first-child{padding-top:0}
+.side h3{font-size:21px;margin-bottom:4px}
+.secthead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:3px solid var(--ink);padding-top:8px;margin-top:8px}
+.secthead h2{font-size:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 24px;padding:8px 0 28px}
+.grid article{padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.grid h3{font-size:21px;margin-bottom:6px}
+.grid p{margin:0 0 6px;font-size:16px;color:var(--mute)}
+.grid article:hover h3{color:var(--red2)}
+.note{font-size:13px;color:var(--mute);margin:6px 0 0}
+.band{background:var(--paper);padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--line)}
+.dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:24px}
+.card .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:4px;font:600 16px Mukta,sans-serif;text-decoration:none;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.legal{font-size:14px;color:var(--mute);max-width:70ch}
+.epbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:18px 0}
+.epbar label{font-size:15px;color:var(--mute)}
+select{font:16px Mukta,sans-serif;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+.flip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 18px}
+.page{flex:0 0 min(560px,88vw);scroll-snap-align:center;aspect-ratio:1/1.414;background:#fffefb;color:#151515;box-shadow:0 2px 0 #0002,0 12px 30px #0003;padding:5% 5.5%;display:flex;flex-direction:column;gap:2%;font-size:clamp(9px,1.5vw,12px);line-height:1.45;overflow:hidden}
+.page .pm{text-align:center;border-bottom:3px double #151515;padding-bottom:2%}
+.page .pm b{font:2.6em/1 "Tiro Devanagari Hindi",serif;display:block}
+.page .pm b span{color:#c8102e}
+.page .pm small{display:flex;justify-content:space-between;font-size:.9em;margin-top:4px}
+.page h4{font:1.9em/1.15 "Tiro Devanagari Hindi",serif;margin:0}
+.page h5{font:1.25em/1.2 "Tiro Devanagari Hindi",serif;margin:0 0 2px}
+.page .cols{columns:3;column-gap:1.4em;column-rule:1px solid #ccc;flex:1;overflow:hidden}
+.page .cols div{break-inside:avoid;margin-bottom:.8em}
+.page p{margin:0}
+.page .ph{height:22%;background:linear-gradient(160deg,#f6c66b,#e08a3c 60%,#8c3b1e);border-radius:2px;flex:none}
+.page .pf{font-size:.85em;text-align:center;border-top:1px solid #ccc;padding-top:1%}
+.epnav{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:4px}
+.page.pdf{padding:0;background:#fff}.page.pdf canvas{width:100%;height:100%;object-fit:contain;display:block}
+.epnav span{font-size:15px;color:var(--mute);min-width:9ch;text-align:center}
+dialog{max-width:680px;width:92vw;border:0;border-radius:8px;padding:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}
+dialog .in{padding:24px}
+dialog h2{font-size:32px;margin:6px 0 10px}
+footer{background:#141414;color:#ddd;padding:32px 0;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+footer b{font:28px "Tiro Devanagari Hindi",serif;color:#fff}
+@media(max-width:820px){.front{grid-template-columns:minmax(0,1fr)}.lead{padding-right:0;border-right:0}.side{padding-left:0;margin-top:18px;border-top:3px solid var(--ink);padding-top:12px}}
+@media(max-width:600px){.mast h1{font-size:44px}nav .ep{margin-left:0}.page .cols{columns:2}}
+</style>
+</head>
+<body>
+<div class="wrap top"><span id="today">गुरुवार, 3 दिसंबर 2026</span><span>मैनपुरी, उत्तर प्रदेश</span></div>
+<header class="wrap mast">
+  <h1>मैनपुरी <span>समाचार</span></h1>
+  <p>ज़िले की हर ख़बर, सिर्फ़ हिंदी में</p>
+</header>
+<nav aria-label="मुख्य मेनू"><div class="wrap" id="nav"></div></nav>
+
+<main>
+<section class="view on" id="v-home">
+  <div class="wrap">
+    <div class="ticker"><b>ताज़ा</b><div id="tick"></div></div>
+    <div class="front">
+      <div class="lead">
+        <svg class="scene" viewBox="0 0 800 400" role="img" aria-label="सुबह के समय मैनपुरी शहर का चित्र">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f9d98a"/><stop offset="1" stop-color="#f1a75a"/></linearGradient>
+            <linearGradient id="fld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a9a3a"/><stop offset="1" stop-color="#4c6b23"/></linearGradient>
+            <g id="hs"><rect width="60" height="70" fill="#b4543a"/><rect width="60" height="10" fill="#8c3b1e"/><rect x="12" y="24" width="12" height="16" fill="#3a1d12"/><rect x="36" y="24" width="12" height="16" fill="#3a1d12"/></g>
+          </defs>
+          <rect width="800" height="400" fill="url(#sky)"/>
+          <circle cx="620" cy="120" r="56" fill="#fff3c4"/><circle cx="620" cy="120" r="84" fill="#fff3c4" opacity=".25"/>
+          <path d="M0 250 Q200 200 400 240 T800 230 V400 H0Z" fill="#d78a4a"/>
+          <g transform="translate(300 120)">
+            <rect x="0" y="60" width="200" height="110" fill="#e8d3b0"/><rect x="0" y="60" width="200" height="12" fill="#c9ab7d"/>
+            <path d="M60 60 Q100 -10 140 60Z" fill="#f2e4c7"/><path d="M100 60 Q120 0 140 60Z" fill="#d6bd90"/>
+            <rect x="97" y="-6" width="6" height="22" fill="#c8102e"/>
+            <rect x="85" y="110" width="30" height="60" rx="15" fill="#6b3a1f"/>
+            <rect x="-30" y="80" width="30" height="90" fill="#dcc39a"/><rect x="200" y="80" width="30" height="90" fill="#d0b385"/>
+          </g>
+          <use href="#hs" x="90" y="210"/><use href="#hs" x="160" y="200"/><use href="#hs" x="560" y="205"/><use href="#hs" x="630" y="215"/>
+          <path d="M0 300 Q250 270 520 300 T800 290 V400 H0Z" fill="url(#fld)"/>
+          <path d="M0 340 Q300 320 800 350 V400 H0Z" fill="#3d5a1c"/>
+          <path d="M340 400 Q400 330 470 300" stroke="#e7c38a" stroke-width="18" fill="none"/>
+        </svg>
+        <span class="tag" id="lt"></span>
+        <h2 id="lh"></h2>
+        <p id="lp"></p>
+        <div class="meta" id="lm"></div>
+      </div>
+      <div class="side" id="side"></div>
+    </div>
+    <div class="secthead"><h2 id="sh">सभी ख़बरें</h2><span class="meta" id="sc"></span></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">ये सभी ख़बरें नमूना हैं, असली ख़बरें आपके संवाददाता यहाँ प्रकाशित करेंगे।</p>
+  </div>
+</section>
+
+<section class="view" id="v-epaper">
+  <div class="band" style="border-top:0">
+    <div class="wrap">
+      <h2 style="font-size:clamp(32px,4.5vw,48px)">मैनपुरी के हिंदी ई-पेपर</h2>
+      <p class="legal">अमर उजाला, दैनिक जागरण और हिन्दुस्तान का आज का मैनपुरी संस्करण उनकी अपनी आधिकारिक वेबसाइट पर खुलेगा। वहाँ पढ़ना और डाउनलोड करना उन्हीं की शर्तों पर है। इन अख़बारों के पन्ने कॉपीराइट में हैं, इसलिए हम उन्हें अपनी साइट पर कॉपी करके नहीं रखते।</p>
+      <div class="dir" id="dir"></div>
+    </div>
+  </div>
+  <div class="wrap" style="padding-top:36px;padding-bottom:48px">
+    <h2 style="font-size:clamp(28px,4vw,42px)">मैनपुरी समाचार ई-पेपर</h2>
+    <div class="epbar">
+      <label>संस्करण <select id="epd"></select></label>
+      <a class="btn red" id="dl" href="#" download>PDF डाउनलोड करें</a>
+    </div>
+    <div class="flip" id="flip" tabindex="0" aria-label="ई-पेपर पन्ने"><p class="meta">ई-पेपर खुल रहा है…</p></div>
+    <div class="epnav"><button class="btn" id="pv" aria-label="पिछला पन्ना">← पिछला</button><span id="pn"></span><button class="btn" id="nx" aria-label="अगला पन्ना">अगला →</button></div>
+    <p class="note" id="epnote">यह नमूना संस्करण है। हर दिन का असली PDF epaper फ़ोल्डर में डालने पर यहाँ अपने आप दिखेगा।</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>मैनपुरी समाचार</b><p>मैनपुरी ज़िले की ख़बरें, सिर्फ़ हिंदी में। करहल, भोगांव, किशनी, कुरावली, घिरोर और बेवर तक।</p></div>
+    <div><p><strong>संपर्क</strong><br>ख़बर भेजें: संपादक का ईमेल यहाँ आएगा<br>विज्ञापन: फ़ोन नंबर यहाँ आएगा</p></div>
+    <div><p><strong>सूचना</strong><br>अन्य अख़बारों के नाम और लिंक केवल पाठकों की सुविधा के लिए हैं। सभी ट्रेडमार्क उनके मालिकों के हैं।</p></div>
+  </div>
+</footer>
+
+<dialog id="dlg"><div class="in"><span class="tag" id="dt"></span><h2 id="dh"></h2><div class="meta" id="dm"></div><p id="dp"></p><button class="btn red" id="dc">बंद करें</button></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+{
+const cats=[["all","मुख्य पृष्ठ"],["shahar","मैनपुरी शहर"],["tehsil","तहसील"],["krishi","खेती-किसानी"],["shiksha","शिक्षा"],["khel","खेल"],["apradh","अपराध"],["rajneeti","राजनीति"]];
+const news=[
+ {c:"shahar",h:"शहर में कोहरे की पहली दस्तक, सुबह दृश्यता घटी",p:"दिसंबर की शुरुआत के साथ मैनपुरी में ठंड बढ़ गई है। सुबह के समय हाईवे पर वाहन धीमी रफ़्तार से चले और लोग अलाव के सहारे दिखे। मौसम विभाग ने अगले कुछ दिनों में तापमान और गिरने की संभावना जताई है।",t:"2 घंटे पहले"},
+ {c:"krishi",h:"आलू की बुवाई अंतिम चरण में, किसान खाद की उपलब्धता से संतुष्ट",p:"ज़िले के कई गाँवों में आलू की बुवाई लगभग पूरी हो चुकी है। सहकारी समितियों पर खाद समय से मिलने से किसानों को राहत है।",t:"3 घंटे पहले"},
+ {c:"tehsil",h:"भोगांव में समाधान दिवस पर 40 शिकायतें दर्ज",p:"तहसील समाधान दिवस में भूमि विवाद और राशन कार्ड से जुड़ी शिकायतें सबसे ज़्यादा आईं। अधिकारियों ने समय सीमा में निपटारे के निर्देश दिए।",t:"4 घंटे पहले"},
+ {c:"shiksha",h:"बोर्ड परीक्षा की तैयारी के लिए विद्यालयों में अतिरिक्त कक्षाएँ",p:"हाईस्कूल और इंटर के छात्रों के लिए कई राजकीय विद्यालयों में शाम की अतिरिक्त कक्षाएँ शुरू की गई हैं।",t:"5 घंटे पहले"},
+ {c:"khel",h:"ज़िला स्तरीय कबड्डी प्रतियोगिता में करहल की टीम विजेता",p:"स्टेडियम में हुए फ़ाइनल मुक़ाबले में करहल ने कुरावली को रोमांचक मैच में हराया।",t:"6 घंटे पहले"},
+ {c:"apradh",h:"बाइक चोरी के दो आरोपी पकड़े गए, तीन वाहन बरामद",p:"पुलिस ने चेकिंग के दौरान दो युवकों को पकड़ा जिनकी निशानदेही पर चोरी की तीन बाइक बरामद हुईं।",t:"7 घंटे पहले"},
+ {c:"rajneeti",h:"ज़िला पंचायत बैठक में सड़क मरम्मत के प्रस्ताव पास",p:"बैठक में ग्रामीण सड़कों की मरम्मत और नाली निर्माण के कई प्रस्तावों को मंज़ूरी दी गई।",t:"8 घंटे पहले"},
+ {c:"tehsil",h:"किशनी में नई पानी की टंकी से जलापूर्ति शुरू",p:"कस्बे के कई मोहल्लों में अब नियमित पानी पहुँचेगा। लोगों ने लंबे इंतज़ार के बाद राहत की साँस ली।",t:"9 घंटे पहले"},
+ {c:"shahar",h:"रेलवे स्टेशन पर यात्रियों के लिए नया प्रतीक्षालय",p:"सर्दी को देखते हुए स्टेशन पर बंद प्रतीक्षालय और पीने के पानी की नई व्यवस्था की गई है।",t:"10 घंटे पहले"},
+ {c:"krishi",h:"मंडी में धान की आवक बढ़ी, भाव स्थिर",p:"नवीन मंडी में इस सप्ताह धान की आवक बढ़ी है। व्यापारियों के अनुसार भाव पिछले सप्ताह जैसे ही बने हुए हैं।",t:"11 घंटे पहले"},
+ {c:"shiksha",h:"घिरोर के विद्यालय में विज्ञान प्रदर्शनी, बच्चों ने दिखाए मॉडल",p:"छात्रों ने सौर ऊर्जा, जल संरक्षण और स्मार्ट खेती पर आधारित मॉडल प्रस्तुत किए।",t:"12 घंटे पहले"},
+ {c:"khel",h:"युवा क्रिकेट ट्रायल रविवार को, पंजीकरण शुरू",p:"अंडर-16 और अंडर-19 वर्ग के खिलाड़ियों के लिए ज़िला टीम चयन ट्रायल रविवार सुबह होगा।",t:"कल"}
+];
+const papers=[
+ {n:"अमर उजाला",d:"ई-पेपर साइट पर राज्य में उत्तर प्रदेश और संस्करण में मैनपुरी चुनें।",w:"https://www.amarujala.com/uttar-pradesh/mainpuri",e:"https://epaper.amarujala.com/"},
+ {n:"दैनिक जागरण",d:"ई-पेपर साइट पर उत्तर प्रदेश और फिर मैनपुरी संस्करण चुनें।",w:"https://www.jagran.com/uttar-pradesh/mainpuri",e:"https://epaper.jagran.com/"},
+ {n:"हिन्दुस्तान",d:"ई-पेपर साइट पर उत्तर प्रदेश और फिर आगरा या मैनपुरी संस्करण चुनें।",w:"https://www.livehindustan.com/uttar-pradesh/mainpuri",e:"https://epaper.livehindustan.com/"}
+];
+const $=id=>document.getElementById(id);
+let cur="all";
+const catName=c=>(cats.find(x=>x[0]==c)||[])[1];
+$("nav").innerHTML=cats.map(c=>`<button data-c="${c[0]}">${c[1]}</button>`).join("")+`<a href="#epaper" class="ep">ई-पेपर</a>`;
+$("tick").textContent=news.slice(0,6).map(n=>n.h).join("   ●   ");
+function render(){
+  const list=cur=="all"?news:news.filter(n=>n.c==cur);
+  const L=list[0];
+  $("lt").textContent=catName(L.c);$("lh").textContent=L.h;$("lp").textContent=L.p;$("lm").textContent="मैनपुरी संवाददाता · "+L.t;
+  $("side").innerHTML=list.slice(1,5).map((n,i)=>`<article data-i="${news.indexOf(n)}"><span class="tag">${catName(n.c)}</span><h3>${n.h}</h3><div class="meta">${n.t}</div></article>`).join("")||'<p class="meta">इस खंड में और ख़बरें जल्द।</p>';
+  const rest=cur=="all"?news.slice(5):list.slice(5);
+  $("sh").textContent=cur=="all"?"सभी ख़बरें":catName(cur);
+  $("sc").textContent=list.length+" ख़बरें";
+  $("grid").innerHTML=(cur=="all"?news:list).map(n=>`<article data-i="${news.indexOf(n)}"><span class="tag">${catName(n.c)}</span><h3>${n.h}</h3><p>${n.p.slice(0,90)}…</p><div class="meta">${n.t}</div></article>`).join("");
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.c==cur));
+}
+function show(){
+  const ep=location.hash=="#epaper";
+  $("v-home").classList.toggle("on",!ep);$("v-epaper").classList.toggle("on",ep);
+  document.querySelector("nav .ep").classList.toggle("on",ep);
+  if(ep)document.querySelectorAll("nav button").forEach(b=>b.classList.remove("on"));else render();
+}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.c;if(location.hash=="#epaper")history.replaceState(null,"",location.pathname);show();window.scrollTo({top:0});});
+document.addEventListener("click",e=>{const a=e.target.closest("article[data-i]");if(!a)return;const n=news[a.dataset.i];$("dt").textContent=catName(n.c);$("dh").textContent=n.h;$("dm").textContent="मैनपुरी संवाददाता · "+n.t;$("dp").textContent=n.p;try{$("dlg").showModal()}catch(x){}});
+$("dc").onclick=()=>$("dlg").close();
+window.addEventListener("hashchange",show);
+$("dir").innerHTML=papers.map(p=>`<div class="card"><h3>${p.n}</h3><p class="meta" style="margin:0">${p.d}</p><div class="links">${p.e?`<a class="btn red" href="${p.e}" target="_blank" rel="noopener">आज का ई-पेपर पढ़ें / डाउनलोड करें</a>`:""}${p.w?`<a class="btn" href="${p.w}" target="_blank" rel="noopener">मैनपुरी ख़बरें</a>`:'<span class="meta">संपर्क करें</span>'}</div></div>`).join("");
+const mon=["जनवरी","फ़रवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"],day=["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+const fmt=d=>`${d.getDate()} ${mon[d.getMonth()]} ${d.getFullYear()}`;
+const now=new Date();$("today").textContent=day[now.getDay()]+", "+fmt(now);
+const pages=[["मुख्य पृष्ठ",[0,1,2,6]],["शहर व तहसील",[8,7,2,0]],["खेती व शिक्षा",[9,1,3,10]],["खेल व अपराध",[4,11,5,6]]];
+const pd=x=>{const [y,m,dd]=x.split("-").map(Number);return new Date(y,m-1,dd)};
+let eds=[];
+const F=$("flip");
+const count=()=>F.querySelectorAll(".page").length;
+const pn=i=>$("pn").textContent=count()?`पन्ना ${i+1} / ${count()}`:"";
+function htmlPages(d){
+  F.innerHTML=pages.map((pg,k)=>{const it=pg[1].map(i=>news[i]);return `<div class="page"><div class="pm"><b>मैनपुरी <span>समाचार</span></b><small><span>${day[d.getDay()]}, ${fmt(d)}</span><span>${pg[0]}</span><span>पृष्ठ ${k+1}</span></small></div><h4>${it[0].h}</h4>${k==0?'<div class="ph"></div>':''}<div class="cols">${it.map(n=>`<div><h5>${n.h}</h5><p>${n.p}</p></div>`).join("")}</div><div class="pf">नमूना ई-पेपर · मैनपुरी समाचार</div></div>`}).join("");
+}
+async function pdfPages(url){
+  const lib=window.pdfjsLib;if(!lib)throw 0;
+  lib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const doc=await lib.getDocument(url).promise;
+  F.innerHTML="";
+  for(let i=1;i<=doc.numPages;i++){
+    const pg=await doc.getPage(i),v=pg.getViewport({scale:1}),sc=1200/v.width,vp=pg.getViewport({scale:sc});
+    const box=document.createElement("div");box.className="page pdf";
+    const c=document.createElement("canvas");c.width=vp.width;c.height=vp.height;box.appendChild(c);F.appendChild(box);
+    await pg.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
+    if(i==1)pn(0);
+  }
+}
+async function epaper(){
+  const e=eds[+$("epd").value||0];
+  F.scrollLeft=0;
+  if(!e){htmlPages(now);$("dl").hidden=true;pn(0);return}
+  const d=pd(e.date);
+  $("dl").hidden=false;$("dl").href=e.pdf;$("dl").setAttribute("download","mainpuri-samachar-"+e.date+".pdf");
+  F.innerHTML='<p class="meta">ई-पेपर खुल रहा है…</p>';
+  try{await pdfPages(e.pdf)}catch(x){htmlPages(d)}
+  pn(0);
+}
+async function loadEds(){
+  try{const r=await fetch("epaper/editions.json",{cache:"no-store"});if(!r.ok)throw 0;eds=(await r.json()).filter(x=>x&&x.date&&x.pdf).sort((a,b)=>a.date<b.date?1:-1)}catch(x){eds=[]}
+  $("epd").innerHTML=eds.length?eds.map((e,i)=>{const d=pd(e.date);return `<option value="${i}">${day[d.getDay()]}, ${fmt(d)}</option>`}).join(""):`<option value="0">${day[now.getDay()]}, ${fmt(now)} (नमूना)</option>`;
+  epaper();
+}
+const idx=()=>{const w=(F.querySelector(".page")||{}).offsetWidth+18||1;return Math.round(F.scrollLeft/w)};
+const go=s=>{const n=count();if(!n)return;const i=Math.max(0,Math.min(n-1,idx()+s));F.querySelectorAll(".page")[i].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});pn(i);};
+$("pv").onclick=()=>go(-1);$("nx").onclick=()=>go(1);
+F.addEventListener("keydown",e=>{if(e.key=="ArrowLeft"){e.preventDefault();go(-1)}if(e.key=="ArrowRight"){e.preventDefault();go(1)}});
+F.addEventListener("scroll",()=>pn(idx()),{passive:true});
+$("epd").onchange=epaper;
+loadEds();show();
+}
+</script>
+</body>
+</html>
