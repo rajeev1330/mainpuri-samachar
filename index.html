@@ -59,6 +59,8 @@ nav .ep{background:var(--red);color:#fff;border-radius:4px;margin:6px 0 6px auto
 .dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:18px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:8px}
 .card h3{font-size:24px}
+.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}.ptabs button{font:600 17px Mukta,sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}.ptabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid a.src{display:block;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}.grid a.src:hover h3{color:var(--red2)}
 .card .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:4px;font:600 16px Mukta,sans-serif;text-decoration:none;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
@@ -142,22 +144,30 @@ footer b{font:28px "Tiro Devanagari Hindi",serif;color:#fff}
 </section>
 
 <section class="view" id="v-epaper">
-  <div class="band" style="border-top:0">
-    <div class="wrap">
-      <h2 style="font-size:clamp(32px,4.5vw,48px)">मैनपुरी के हिंदी ई-पेपर</h2>
-      <p class="legal">अमर उजाला, दैनिक जागरण और हिन्दुस्तान का आज का मैनपुरी संस्करण उनकी अपनी आधिकारिक वेबसाइट पर खुलेगा। वहाँ पढ़ना और डाउनलोड करना उन्हीं की शर्तों पर है। इन अख़बारों के पन्ने कॉपीराइट में हैं, इसलिए हम उन्हें अपनी साइट पर कॉपी करके नहीं रखते।</p>
-      <div class="dir" id="dir"></div>
-    </div>
-  </div>
-  <div class="wrap" style="padding-top:36px;padding-bottom:48px">
-    <h2 style="font-size:clamp(28px,4vw,42px)">मैनपुरी समाचार ई-पेपर</h2>
+  <div class="wrap" style="padding-top:28px;padding-bottom:40px">
+    <h2 style="font-size:clamp(32px,4.5vw,48px)">ई-पेपर</h2>
+    <div class="ptabs" id="ptabs" role="tablist"></div>
     <div class="epbar">
       <label>संस्करण <select id="epd"></select></label>
       <a class="btn red" id="dl" href="#" download>PDF डाउनलोड करें</a>
     </div>
+    <p class="note" id="credit" style="margin:0 0 10px"></p>
     <div class="flip" id="flip" tabindex="0" aria-label="ई-पेपर पन्ने"><p class="meta">ई-पेपर खुल रहा है…</p></div>
     <div class="epnav"><button class="btn" id="pv" aria-label="पिछला पन्ना">← पिछला</button><span id="pn"></span><button class="btn" id="nx" aria-label="अगला पन्ना">अगला →</button></div>
-    <p class="note" id="epnote">यह नमूना संस्करण है। हर दिन का असली PDF epaper फ़ोल्डर में डालने पर यहाँ अपने आप दिखेगा।</p>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2 style="font-size:clamp(26px,3.5vw,36px)">अख़बारों की आधिकारिक साइट</h2>
+      <p class="legal">दैनिक जागरण का ई-पेपर उनकी अपनी साइट पर खुलेगा। अमर उजाला और हिन्दुस्तान की मैनपुरी ख़बरें भी उनकी साइट पर पढ़ सकते हैं।</p>
+      <div class="dir" id="dir"></div>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-desh">
+  <div class="wrap" style="padding-top:28px;padding-bottom:40px">
+    <div class="secthead" style="border-top:0;margin-top:0"><h2 style="font-size:clamp(32px,4.5vw,48px)">देश</h2><span class="meta" id="dsc"></span></div>
+    <p class="legal">देश भर की ताज़ा हिंदी ख़बरें। हर ख़बर पूरी पढ़ने के लिए उसके मूल अख़बार या चैनल की साइट पर खुलती है।</p>
+    <div class="grid" id="dgrid"><p class="meta">ख़बरें आ रही हैं…</p></div>
   </div>
 </section>
 </main>
@@ -190,15 +200,17 @@ const news=[
  {c:"shiksha",h:"घिरोर के विद्यालय में विज्ञान प्रदर्शनी, बच्चों ने दिखाए मॉडल",p:"छात्रों ने सौर ऊर्जा, जल संरक्षण और स्मार्ट खेती पर आधारित मॉडल प्रस्तुत किए।",t:"12 घंटे पहले"},
  {c:"khel",h:"युवा क्रिकेट ट्रायल रविवार को, पंजीकरण शुरू",p:"अंडर-16 और अंडर-19 वर्ग के खिलाड़ियों के लिए ज़िला टीम चयन ट्रायल रविवार सुबह होगा।",t:"कल"}
 ];
+const eps=[["mainpuri-samachar","मैनपुरी समाचार",""],["amar-ujala","अमर उजाला","अमर उजाला की अनुमति से प्रकाशित। सर्वाधिकार अमर उजाला के पास सुरक्षित।"],["hindustan","हिन्दुस्तान","हिन्दुस्तान की अनुमति से प्रकाशित। सर्वाधिकार हिन्दुस्तान के पास सुरक्षित।"]];
+let ep="mainpuri-samachar";
 const papers=[
- {n:"अमर उजाला",d:"ई-पेपर साइट पर राज्य में उत्तर प्रदेश और संस्करण में मैनपुरी चुनें।",w:"https://www.amarujala.com/uttar-pradesh/mainpuri",e:"https://epaper.amarujala.com/"},
  {n:"दैनिक जागरण",d:"ई-पेपर साइट पर उत्तर प्रदेश और फिर मैनपुरी संस्करण चुनें।",w:"https://www.jagran.com/uttar-pradesh/mainpuri",e:"https://epaper.jagran.com/"},
- {n:"हिन्दुस्तान",d:"ई-पेपर साइट पर उत्तर प्रदेश और फिर आगरा या मैनपुरी संस्करण चुनें।",w:"https://www.livehindustan.com/uttar-pradesh/mainpuri",e:"https://epaper.livehindustan.com/"}
+ {n:"अमर उजाला",d:"मैनपुरी की ताज़ा ख़बरें अमर उजाला की साइट पर।",w:"https://www.amarujala.com/uttar-pradesh/mainpuri",e:""},
+ {n:"हिन्दुस्तान",d:"मैनपुरी की ताज़ा ख़बरें हिन्दुस्तान की साइट पर।",w:"https://www.livehindustan.com/uttar-pradesh/mainpuri",e:""}
 ];
 const $=id=>document.getElementById(id);
 let cur="all";
 const catName=c=>(cats.find(x=>x[0]==c)||[])[1];
-$("nav").innerHTML=cats.map(c=>`<button data-c="${c[0]}">${c[1]}</button>`).join("")+`<a href="#epaper" class="ep">ई-पेपर</a>`;
+$("nav").innerHTML=cats.map(c=>`<button data-c="${c[0]}">${c[1]}</button>`).join("")+`<a href="#desh" class="dz">देश</a><a href="#epaper" class="ep">ई-पेपर</a>`;
 $("tick").textContent=news.slice(0,6).map(n=>n.h).join("   ●   ");
 function render(){
   const list=cur=="all"?news:news.filter(n=>n.c==cur);
@@ -212,12 +224,22 @@ function render(){
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.c==cur));
 }
 function show(){
-  const ep=location.hash=="#epaper";
-  $("v-home").classList.toggle("on",!ep);$("v-epaper").classList.toggle("on",ep);
-  document.querySelector("nav .ep").classList.toggle("on",ep);
-  if(ep)document.querySelectorAll("nav button").forEach(b=>b.classList.remove("on"));else render();
+  const h=location.hash,e=h=="#epaper",d=h=="#desh";
+  $("v-home").classList.toggle("on",!e&&!d);$("v-epaper").classList.toggle("on",e);$("v-desh").classList.toggle("on",d);
+  document.querySelector("nav .ep").classList.toggle("on",e);document.querySelector("nav .dz").classList.toggle("on",d);
+  if(e||d)document.querySelectorAll("nav button").forEach(b=>b.classList.remove("on"));else render();
+  if(d)desh();
 }
-$("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.c;if(location.hash=="#epaper")history.replaceState(null,"",location.pathname);show();window.scrollTo({top:0});});
+const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let deshAt=0;
+async function desh(){
+  if(Date.now()-deshAt<300000)return;
+  try{const r=await fetch("/api/desh");if(!r.ok)throw 0;const j=await r.json();const it=(j.items||[]).filter(x=>/^https?:\/\//.test(x.l||""));if(!it.length)throw 0;deshAt=Date.now();
+    $("dsc").textContent=it.length+" ख़बरें";
+    $("dgrid").innerHTML=it.map(n=>`<a class="src" href="${esc(n.l)}" target="_blank" rel="noopener"><span class="tag">${esc(n.s)}</span><h3>${esc(n.t)}</h3>${n.d?`<p>${esc(n.d.slice(0,140))}…</p>`:""}<div class="meta">${esc(n.time)}</div></a>`).join("");
+  }catch(x){$("dsc").textContent="";$("dgrid").innerHTML='<p class="meta">देश की ख़बरें अभी नहीं आ सकीं। यह खंड Vercel पर साइट चालू होने के बाद काम करेगा, थोड़ी देर बाद फिर देखें।</p>'}
+}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.c;if(location.hash)history.replaceState(null,"",location.pathname);show();window.scrollTo({top:0});});
 document.addEventListener("click",e=>{const a=e.target.closest("article[data-i]");if(!a)return;const n=news[a.dataset.i];$("dt").textContent=catName(n.c);$("dh").textContent=n.h;$("dm").textContent="मैनपुरी संवाददाता · "+n.t;$("dp").textContent=n.p;try{$("dlg").showModal()}catch(x){}});
 $("dc").onclick=()=>$("dlg").close();
 window.addEventListener("hashchange",show);
@@ -247,21 +269,30 @@ async function pdfPages(url){
     if(i==1)pn(0);
   }
 }
+const mine=()=>eds.filter(x=>x.paper==ep);
 async function epaper(){
-  const e=eds[+$("epd").value||0];
+  const list=mine(),e=list[+$("epd").value||0],nm=eps.find(x=>x[0]==ep);
+  $("credit").textContent=nm[2];
   F.scrollLeft=0;
-  if(!e){htmlPages(now);$("dl").hidden=true;pn(0);return}
+  if(!e){$("dl").hidden=true;if(ep=="mainpuri-samachar")htmlPages(now);else F.innerHTML=`<p class="meta">अभी ${nm[1]} का कोई संस्करण अपलोड नहीं हुआ है।</p>`;pn(0);return}
   const d=pd(e.date);
-  $("dl").hidden=false;$("dl").href=e.pdf;$("dl").setAttribute("download","mainpuri-samachar-"+e.date+".pdf");
+  $("dl").hidden=false;$("dl").href=e.pdf;$("dl").setAttribute("download",ep+"-mainpuri-"+e.date+".pdf");
   F.innerHTML='<p class="meta">ई-पेपर खुल रहा है…</p>';
-  try{await pdfPages(e.pdf)}catch(x){htmlPages(d)}
+  try{await pdfPages(e.pdf)}catch(x){if(ep=="mainpuri-samachar")htmlPages(d);else F.innerHTML=`<p class="meta">यह ई-पेपर यहाँ नहीं खुल सका। ऊपर के बटन से PDF डाउनलोड करें।</p>`}
   pn(0);
 }
-async function loadEds(){
-  try{const r=await fetch("epaper/editions.json",{cache:"no-store"});if(!r.ok)throw 0;eds=(await r.json()).filter(x=>x&&x.date&&x.pdf).sort((a,b)=>a.date<b.date?1:-1)}catch(x){eds=[]}
-  $("epd").innerHTML=eds.length?eds.map((e,i)=>{const d=pd(e.date);return `<option value="${i}">${day[d.getDay()]}, ${fmt(d)}</option>`}).join(""):`<option value="0">${day[now.getDay()]}, ${fmt(now)} (नमूना)</option>`;
+function fillDates(){
+  const list=mine();
+  $("epd").innerHTML=list.length?list.map((e,i)=>{const d=pd(e.date);return `<option value="${i}">${day[d.getDay()]}, ${fmt(d)}</option>`}).join(""):`<option value="0">${ep=="mainpuri-samachar"?day[now.getDay()]+", "+fmt(now)+" (नमूना)":"कोई संस्करण नहीं"}</option>`;
+  document.querySelectorAll("#ptabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.p==ep));
   epaper();
 }
+async function loadEds(){
+  try{const r=await fetch("epaper/editions.json",{cache:"no-store"});if(!r.ok)throw 0;eds=(await r.json()).filter(x=>x&&x.date&&x.pdf).map(x=>({...x,paper:x.paper||"mainpuri-samachar"})).sort((a,b)=>a.date<b.date?1:-1)}catch(x){eds=[]}
+  fillDates();
+}
+$("ptabs").innerHTML=eps.map(p=>`<button role="tab" data-p="${p[0]}">${p[1]}</button>`).join("");
+$("ptabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;ep=b.dataset.p;fillDates()};
 const idx=()=>{const w=(F.querySelector(".page")||{}).offsetWidth+18||1;return Math.round(F.scrollLeft/w)};
 const go=s=>{const n=count();if(!n)return;const i=Math.max(0,Math.min(n-1,idx()+s));F.querySelectorAll(".page")[i].scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});pn(i);};
 $("pv").onclick=()=>go(-1);$("nx").onclick=()=>go(1);
