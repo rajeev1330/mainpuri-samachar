@@ -1,0 +1,8 @@
+{
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "framework": null,
+  "headers": [
+    { "source": "/epaper/editions.json", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+  ]
+}

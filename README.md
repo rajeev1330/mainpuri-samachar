@@ -2,11 +2,12 @@
 
 मैनपुरी ज़िले की हिंदी समाचार वेबसाइट और ई-पेपर। यह साइट GitHub Pages पर चलती है।
 
-## साइट चालू करना (एक बार)
+## साइट चालू करना (Vercel, एक बार)
 
-1. GitHub पर इस रिपॉज़िटरी में **Settings → General → Danger Zone → Change visibility** से इसे **Public** करें (मुफ़्त GitHub Pages के लिए ज़रूरी)।
-2. **Settings → Pages** में Source: **Deploy from a branch**, Branch: **main**, फ़ोल्डर: **/ (root)** चुनकर Save करें।
-3. कुछ मिनट बाद साइट `https://<आपका-username>.github.io/mainpuri-samachar/` पर खुलेगी।
+1. https://vercel.com/new खोलें और GitHub से लॉग इन करें।
+2. सूची में `mainpuri-samachar` के आगे **Import** दबाएँ (न दिखे तो "Adjust GitHub App Permissions" से इस रिपॉज़िटरी को अनुमति दें)।
+3. Framework Preset में **Other** रहने दें, कुछ और न बदलें, **Deploy** दबाएँ।
+4. साइट `https://mainpuri-samachar.vercel.app` जैसे पते पर खुलेगी। इसके बाद हर commit पर साइट अपने आप अपडेट होगी।
 
 ## रोज़ का ई-पेपर डालना
 
